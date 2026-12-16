@@ -1,0 +1,235 @@
+/* ==========================================================================
+   isentrix – Basis-Styles für Web
+   Version 1.3 · Stand 12.12.2026 (1.0 endgültig vom 11.12.2026)
+   Grundlage: Webentwurf „Startseite · Kupfer“ (Anthrazit mit Kupfer)
+   --------------------------------------------------------------------------
+   Aufbau
+   1. Schrift (selbst gehostet, keine Google-Server)
+   2. Design Tokens (Farben, Schrift, Abstände, Radien)
+   3. Grundelemente (Text, Links, Fokus)
+   4. Layout (Container, Abschnitte)
+   5. Komponenten (Wortmarke, Buttons, Überzeile, Karten, Kennzahlen, Tags …)
+   Alle Klassen beginnen mit "ix-". Farben nur über die Variablen verwenden.
+   ========================================================================== */
+
+/* 1. Schrift ----------------------------------------------------------------
+   Onest, SIL Open Font License. Pfade relativ zu dieser Datei. */
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/onest-400.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/onest-500.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/onest-600.woff2") format("woff2"); }
+
+/* 2. Design Tokens ------------------------------------------------------------ */
+:root {
+  /* Markenfarben */
+  --ix-anthracite-900: #1F2022;   /* Anthrazit: Hauptfarbe, Text */
+  --ix-copper-500: #C86C31; /* Kupfer: Punkte, Grafik, große Zahlen – nicht für kleinen Text auf Weiß */
+  --ix-copper-700: #9A5124; /* Kupfer dunkel: Text, Links, Aktions-Button auf Weiß */
+  --ix-copper-300: #E39A68; /* Kupfer hell: kleiner Text auf Anthrazit */
+  --ix-gray-600: #45484D;  /* Graphit: Text zweiter Ebene */
+  /* Ergänzung für dunkle Flächen */
+  --ix-anthracite-800: #2C2E32;
+  --ix-anthracite-700: #3A3C41;
+  --ix-anthracite-600: #55585E;
+  /* Neutral */
+  --ix-gray-400: #A3A6AC;
+  --ix-gray-300: #C9CCD1;
+  --ix-gray-200: #D5D7DB;
+  --ix-gray-150: #E2E4E7;
+  --ix-gray-100: #ECEDEF;
+  --ix-gray-50:  #F6F6F7;
+  --ix-white:    #FFFFFF;
+
+  /* Diagramme – Reihenfolge verbindlich: 1 Blau, 2 Kupfer, 3 Grün, 4 Purpur, 5 Cyan, 6 Messing, 7 Rot, 8 Anthrazit.
+     Ab Reihe 4 zusätzlich Linienart (4 gestrichelt, 5 strichpunktiert, 6 gepunktet, 7 strichpunktiert, 8 gestrichelt).
+     Werte und Beschriftungen in Textfarben, nie in der Reihenfarbe. Kennfelder: viridis. */
+  --ix-chart-1: #2E6A9E;
+  --ix-chart-2: #C86C31;
+  --ix-chart-3: #3A9A5B;
+  --ix-chart-4: #A23B72;
+  --ix-chart-5: #0F9FC0;
+  --ix-chart-6: #C9A227;
+  --ix-chart-7: #B3261E;
+  --ix-chart-8: #2D3138;
+  --ix-chart-measured: #111111;    /* Messpunkte: Markierung ohne Linie */
+  --ix-chart-reference: #2D3138;   /* Referenz, Vorgängerstand: gestrichelt */
+  --ix-chart-limit: #B3261E;       /* Grenzwert */
+  --ix-chart-grid: var(--ix-gray-150);
+  --ix-chart-axis: var(--ix-gray-600);
+  --ix-chart-viridis: linear-gradient(90deg, #440154, #414487, #2A788E, #22A884, #7AD151, #FDE725);
+
+  /* Rollen – im Code bevorzugt diese verwenden */
+  --ix-text: var(--ix-anthracite-900);
+  --ix-text-muted: var(--ix-gray-600);
+  --ix-accent: var(--ix-copper-500);
+  --ix-accent-text: var(--ix-copper-700);
+  --ix-line: var(--ix-gray-150);
+  --ix-surface: var(--ix-white);
+  --ix-surface-muted: var(--ix-gray-50);
+  --ix-surface-dark: var(--ix-anthracite-900);
+  --ix-text-on-dark: var(--ix-white);
+  --ix-text-on-dark-muted: var(--ix-gray-200);
+  --ix-accent-on-dark: var(--ix-copper-300);
+  --ix-line-on-dark: var(--ix-anthracite-700);
+
+  /* Schrift */
+  --ix-font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ix-fs-display: clamp(40px, 5vw + 12px, 60px);   /* H1 */
+  --ix-fs-h2: clamp(30px, 2.5vw + 14px, 40px);
+  --ix-fs-h3: 22px;
+  --ix-fs-lead: 20px;
+  --ix-fs-body: 18px;
+  --ix-fs-small: 15px;
+  --ix-fs-eyebrow: 13px;
+  --ix-fs-stat: clamp(34px, 3vw + 12px, 44px);
+  --ix-fs-stat-hero: clamp(52px, 5vw + 16px, 76px);
+
+  /* Abstände (8er-Raster) */
+  --ix-space-1: 4px;  --ix-space-2: 8px;  --ix-space-3: 12px; --ix-space-4: 16px;
+  --ix-space-5: 24px; --ix-space-6: 32px; --ix-space-7: 48px; --ix-space-8: 72px; --ix-space-9: 104px;
+
+  /* Form */
+  --ix-radius-s: 8px;   /* Hinweise, Etiketten */
+  --ix-radius-m: 10px;  /* Buttons */
+  --ix-radius-l: 14px;  /* Karten */
+  --ix-radius-xl: 20px; /* große Flächen */
+  --ix-shadow: 0 6px 18px rgba(31, 32, 34, 0.10);
+  --ix-container: 1200px;
+
+  /* Bewegung: kurz und zurückhaltend. Bei „Bewegung reduzieren“ entfallen alle Übergänge (Ende der Datei). */
+  --ix-motion-fast: 150ms;     /* Farbe und Rahmen bei Hover, Fokus */
+  --ix-motion-medium: 200ms;   /* kleine Bewegungen, z. B. Unterstreichung in der Navigation */
+  --ix-motion-slow: 500ms;     /* Einblenden von Abschnitten beim Scrollen */
+  --ix-ease: ease;             /* Standard für Hover */
+  --ix-ease-out: ease-out;     /* Einblenden: schnell beginnen, sanft enden */
+}
+
+/* 3. Grundelemente ------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--ix-font);
+  font-size: var(--ix-fs-body);
+  line-height: 1.55;
+  color: var(--ix-text);
+  background: var(--ix-surface);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 600; color: inherit; text-wrap: balance; }
+h1, .ix-h1 { font-size: var(--ix-fs-display); line-height: 1.04; letter-spacing: -0.02em; }
+h2, .ix-h2 { font-size: var(--ix-fs-h2); line-height: 1.12; letter-spacing: -0.01em; }
+h3, .ix-h3 { font-size: var(--ix-fs-h3); line-height: 1.25; }
+p { margin: 0; }
+a { color: var(--ix-accent-text); text-underline-offset: 0.18em; }
+a:hover { color: var(--ix-text); }
+:focus-visible { outline: 3px solid var(--ix-copper-500); outline-offset: 3px; border-radius: 4px; }
+sub { font-size: 0.66em; line-height: 0; position: relative; vertical-align: baseline; top: 0.28em; }
+img, svg { max-width: 100%; height: auto; }
+
+.ix-lead { font-size: var(--ix-fs-lead); line-height: 1.55; color: var(--ix-text-muted); max-width: 640px; }
+.ix-text { font-size: var(--ix-fs-body); line-height: 1.55; color: var(--ix-text-muted); max-width: 640px; }
+.ix-small { font-size: var(--ix-fs-small); line-height: 1.5; color: var(--ix-text-muted); }
+.ix-eyebrow {                       /* Überzeile über Überschriften */
+  font-size: var(--ix-fs-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ix-accent-text);
+}
+
+/* 4. Layout ------------------------------------------------------------------- */
+.ix-container { width: 100%; max-width: var(--ix-container); margin: 0 auto; padding: 0 var(--ix-space-6); }
+@media (max-width: 600px) { .ix-container { padding: 0 20px; } :root { --ix-space-9: 64px; } }
+.ix-section { padding: var(--ix-space-9) 0; }
+.ix-section--muted { background: var(--ix-surface-muted); }
+.ix-section--line { border-top: 1px solid var(--ix-line); }
+.ix-stack { display: flex; flex-direction: column; gap: var(--ix-space-4); }
+.ix-stack--l { gap: var(--ix-space-7); }
+.ix-grid { display: grid; gap: var(--ix-space-3); grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+
+/* Dunkler Abschnitt: alle Farben wechseln automatisch */
+.ix-section--dark, .ix-dark {
+  background: var(--ix-surface-dark); color: var(--ix-text-on-dark);
+  --ix-text: var(--ix-white);
+  --ix-text-muted: var(--ix-text-on-dark-muted);
+  --ix-accent-text: var(--ix-accent-on-dark);
+  --ix-line: var(--ix-line-on-dark);
+}
+
+/* 5. Komponenten ---------------------------------------------------------------- */
+
+/* Kopfzeile */
+.ix-header { border-bottom: 1px solid var(--ix-line); background: var(--ix-surface); }
+.ix-header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; min-height: 76px; padding-top: 12px; padding-bottom: 12px; }
+.ix-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: var(--ix-fs-small); font-weight: 500; }
+.ix-nav a:not(.ix-btn) { color: var(--ix-text); text-decoration: none; }
+.ix-nav a:not(.ix-btn):hover, .ix-nav a[aria-current="page"] { color: var(--ix-accent-text); }
+
+/* Wortmarke: immer als SVG-Datei einbinden, nie mit Schrift nachbauen.
+   <a class="ix-wordmark" href="/"><img src="img/isentrix_wortmarke_anthrazit.svg" alt="isentrix"></a> */
+.ix-wordmark { display: inline-flex; align-items: center; line-height: 0; }
+.ix-wordmark img { height: 26px; width: auto; }       /* Kopfzeile; Mindesthöhe am Bildschirm 18 px */
+
+/* Buttons */
+.ix-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 14px 24px; border-radius: var(--ix-radius-m); border: 0;
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: background-color var(--ix-motion-fast) var(--ix-ease), color var(--ix-motion-fast) var(--ix-ease);
+}
+.ix-btn--primary { background: var(--ix-anthracite-900); color: var(--ix-white); }          /* Standard, z. B. „Get in touch“ */
+.ix-btn--primary:hover { background: var(--ix-anthracite-800); color: var(--ix-white); }
+.ix-btn--accent { background: var(--ix-copper-700); color: var(--ix-white); }          /* Hauptaktion je Seite, sparsam */
+.ix-btn--accent:hover { background: #7F4220; color: var(--ix-white); }
+/* Aktions-Button auf dunklen Flächen: Kupfer als Rahmen, Schrift weiß. Nie Kupfer dunkel auf Anthrazit, weder als Schrift noch als Fläche. */
+.ix-section--dark .ix-btn--accent, .ix-dark .ix-btn--accent { background: transparent; color: var(--ix-white); border: 2px solid var(--ix-copper-500); }
+.ix-section--dark .ix-btn--accent:hover, .ix-dark .ix-btn--accent:hover { background: color-mix(in srgb, var(--ix-copper-500) 22%, transparent); color: var(--ix-white); }
+.ix-btn--secondary { background: var(--ix-white); color: var(--ix-anthracite-900); border: 1px solid var(--ix-gray-300); }
+.ix-btn--secondary:hover { border-color: var(--ix-anthracite-900); color: var(--ix-anthracite-900); }
+.ix-dark .ix-btn--primary, .ix-section--dark .ix-btn--primary { background: var(--ix-white); color: var(--ix-anthracite-900); }
+.ix-btn--small { min-height: 44px; padding: 12px 20px; font-size: var(--ix-fs-small); }
+
+/* Karten */
+.ix-card { border: 1px solid var(--ix-line); border-radius: var(--ix-radius-l); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; background: transparent; }
+.ix-card__title { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.ix-card__text { font-size: var(--ix-fs-small); line-height: 1.5; color: var(--ix-text-muted); }
+.ix-card--accent { border: 2px solid var(--ix-copper-500); }                    /* eine hervorgehobene Karte je Gruppe */
+.ix-card--raised { background: var(--ix-white); box-shadow: var(--ix-shadow); }
+.ix-card--panel { background: var(--ix-anthracite-900); color: var(--ix-white); border: 0; border-radius: var(--ix-radius-xl); padding: 40px; }
+
+/* Kennzahlen */
+.ix-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); border-top: 1px solid var(--ix-line); border-bottom: 1px solid var(--ix-line); }
+.ix-stat { padding: 28px 24px 28px 0; display: flex; flex-direction: column; gap: 6px; }
+.ix-stat__value { font-size: var(--ix-fs-stat); font-weight: 600; line-height: 1.05; }
+.ix-stat__value--hero { font-size: var(--ix-fs-stat-hero); color: var(--ix-copper-500); letter-spacing: -0.02em; line-height: 1; }
+.ix-stat__label { font-size: 16px; line-height: 1.45; color: var(--ix-text-muted); }
+
+/* Schrittfolge (Leistungen 01–05) */
+.ix-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.ix-steps > li { border-top: 2px solid var(--ix-anthracite-900); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ix-steps__nr { font-size: 14px; font-weight: 600; color: var(--ix-accent-text); }
+
+/* Tags / Werkzeuge */
+.ix-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ix-tag { border: 1px solid var(--ix-line); border-radius: 999px; padding: 10px 16px; font-size: var(--ix-fs-small); }
+.ix-tag--accent { border-color: var(--ix-copper-500); font-weight: 600; }
+
+/* Anteilsbalken (z. B. Scroll 80 % / Kolben 20 %) */
+.ix-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--ix-gray-150); }
+.ix-bar > span { display: block; height: 100%; }
+.ix-bar .is-accent { background: var(--ix-copper-500); }
+.ix-bar .is-base { background: var(--ix-anthracite-900); }
+
+/* Bildplatzhalter (nur Entwurf) */
+.ix-placeholder { width: 100%; background: var(--ix-gray-100); border: 1px dashed var(--ix-gray-400); border-radius: var(--ix-radius-l); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
+.ix-dark .ix-placeholder, .ix-section--dark .ix-placeholder { background: var(--ix-anthracite-800); border-color: var(--ix-anthracite-600); }
+
+/* Bild mit Bildunterschrift-Etikett (Standortbild) */
+/* Etikett auf Bild: helle Pille, keine dunklen Kästen mit weißer Versalschrift (Regel „eigenständig bleiben“) */
+.ix-label-on-image { display: inline-block; font-size: var(--ix-fs-small); font-weight: 500; color: var(--ix-anthracite-900); background: rgba(255, 255, 255, 0.92); padding: 8px 16px; border-radius: 999px; }
+
+/* Fußzeile */
+.ix-footer { border-top: 1px solid var(--ix-line); padding: 40px 0; }
+.ix-footer__inner { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.ix-footer__slogan { font-size: 14px; color: var(--ix-text-muted); letter-spacing: 0.03em; }
+.ix-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.ix-footer nav a { color: var(--ix-text-muted); }
+
+/* Bewegung reduzieren, wenn im System eingestellt */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
