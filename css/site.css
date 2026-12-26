@@ -1,0 +1,326 @@
+/* ==========================================================================
+   isentrix website – page styles
+   Builds on css/isentrix.css (corporate design tokens and components, final
+   version 11.12.2026: anthracite and copper). Colours only via --ix-* variables.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 24px; }
+
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 10; background: var(--ix-white); padding: 10px 16px; border-radius: var(--ix-radius-s); }
+.skip-link:focus { left: 8px; }
+
+/* Header ----------------------------------------------------------------- */
+/* Wordmark larger than the CI default (26px) on wide screens; clear space = height of the x (about 25px) */
+@media (min-width: 601px) {
+  .ix-header__inner { min-height: 92px; }
+  .ix-header .ix-wordmark img { height: 36px; }
+}
+.menu { display: none; }   /* section menu, small screens only (see below) */
+.lang { display: flex; gap: 6px; color: var(--ix-text-muted); font-size: 14px; }
+.lang a { color: var(--ix-text-muted); text-decoration: none; }
+.lang strong { color: var(--ix-text); }
+
+/* Selection and tap highlight in brand colours instead of the browser blue */
+::selection { background: var(--ix-copper-300); color: var(--ix-anthracite-900); }
+html { -webkit-tap-highlight-color: color-mix(in srgb, var(--ix-copper-500) 20%, transparent); }
+
+/* Hero ------------------------------------------------------------------- */
+.hero { padding: var(--ix-space-8) 0; }
+.hero__inner { display: grid; gap: var(--ix-space-7); }
+.hero__text { max-width: 860px; display: flex; flex-direction: column; gap: 28px; }
+
+/* Key figures: only the number is large, the unit starts the label, so all values have the same height.
+   Narrow screens: one row below the text. Wide screens: stacked to the right of the text. */
+.hero__stats .ix-stat__label { max-width: 300px; }
+.ix-stat:not(:first-child) { padding-left: 24px; }
+@media (min-width: 1000px) {
+  .hero__inner { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); align-items: center; gap: var(--ix-space-8); }
+  .hero__stats { grid-template-columns: 1fr; }
+  .hero__stats .ix-stat { padding: 20px 0; }
+  .hero__stats .ix-stat + .ix-stat { border-top: 1px solid var(--ix-line); }
+}
+
+/* Home page hero with the scroll pair: key figures in a row below the lead, the graphic on the right,
+   larger and cropped at the right edge on wide screens, complete and centred on phones and tablets */
+.hero--graphic { overflow: hidden; }
+.hero__graphic { margin: 0; aspect-ratio: 1; width: 100%; }
+.hero__graphic img { display: block; width: 100%; height: 100%; }
+@media (min-width: 1000px) {
+  .hero--graphic .hero__inner { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
+  .hero--graphic .hero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero--graphic .hero__stats .ix-stat { padding: 24px 20px 24px 0; }
+  .hero--graphic .hero__stats .ix-stat + .ix-stat { border-top: 0; padding-left: 20px; }
+  .hero__graphic { width: 140%; margin-block: -40px; }
+}
+@media (max-width: 999px) {
+  .hero__graphic { width: min(80vw, 440px); justify-self: center; margin-block: -8px -16px; }
+}
+
+/* Section heads ------------------------------------------------------------ */
+.section-head { display: flex; flex-direction: column; gap: var(--ix-space-4); }
+
+/* Fluids: selectable tiles filter the markets below ------------------------ */
+.fluids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--ix-space-3); }
+.fluid {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 18px 20px; min-height: 120px; border-radius: var(--ix-radius-l);
+  background: var(--ix-white); border: 1px solid var(--ix-line); color: var(--ix-text);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: border-color 150ms ease;
+}
+.fluid:hover { border-color: var(--ix-gray-400); }
+/* Copper only for the selection (brand: copper at most one tenth of the page, no shadows) */
+.fluid[aria-pressed="true"] { border: 2px solid var(--ix-copper-500); padding: 17px 19px; }
+.fluid__formula { font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--ix-text); }
+.fluid[aria-pressed="true"] .fluid__formula { color: var(--ix-accent-text); }
+.fluid__name { font-size: 16px; font-weight: 500; }
+.fluid__code { font-size: 13px; color: var(--ix-text-muted); min-height: 16px; }
+
+.markets-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ix-space-3); }
+.markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--ix-space-3); }
+.market { background: var(--ix-white); border: 1px solid var(--ix-line); border-radius: var(--ix-radius-l); padding: 24px; min-height: 180px; display: flex; flex-direction: column; gap: 10px; transition: opacity 160ms ease; }
+.market.is-strong { border: 2px solid var(--ix-copper-500); padding: 23px; }
+/* Not matching the selected fluid: quieter, but still readable (WCAG AA), no transparency */
+.market.is-dim { background: transparent; }
+.market.is-dim .market__title { color: var(--ix-text-muted); font-weight: 500; }
+.market__title { font-size: 18px; font-weight: 600; }
+.market__fluids { font-size: 14px; font-weight: 500; color: var(--ix-text-muted); }
+.market.is-strong .market__fluids { color: var(--ix-accent-text); }
+[hidden] { display: none !important; }
+
+/* Machines --------------------------------------------------------------- */
+.scroll-data .ix-stat { padding-top: 24px; padding-bottom: 24px; }
+.scroll-data .ix-stat__value { font-size: clamp(24px, 1.2vw + 12px, 30px); line-height: 1.1; white-space: nowrap; }
+.scroll-data .ix-stat__label { font-size: 15px; }
+/* Large numbers in copper (brand: copper for graphics, large numbers and the two dots).
+   Copper on white reaches 3.7:1, enough for large text (24 px and up) under WCAG AA. */
+.hero__stats .ix-stat__value, .scroll-data .ix-stat__value { color: var(--ix-copper-500); }
+
+/* Image placeholders (remove once real images exist) ---------------------- */
+.ix-placeholder { aspect-ratio: var(--ratio, 16 / 6); }
+
+/* Product photos on white, framed like a card */
+.media-photo { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--ix-white); border: 1px solid var(--ix-line); border-radius: var(--ix-radius-l); }
+.media-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Machines: text left, photo right on wide screens */
+
+/* Scroll Design Studio: video left (two thirds), functions right as a numbered list */
+.studio__title { display: flex; align-items: center; gap: var(--ix-space-4); }
+.studio__title img { flex: none; width: 56px; height: 56px; }
+.studio { display: grid; gap: var(--ix-space-6); }
+.studio__video { display: block; width: 100%; height: auto; border-radius: var(--ix-radius-l); background: var(--ix-anthracite-900); }
+.studio__steps { grid-template-columns: 1fr; gap: 0; }
+.studio__steps > li { padding: 14px 0; gap: 4px; }
+.studio__steps > li:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 1000px) { .studio { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: var(--ix-space-7); } }
+@media (min-width: 601px) and (max-width: 999px) { .studio__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--ix-space-5); } .studio__steps > li:nth-child(2) { border-top: 0; padding-top: 0; } }
+
+/* Development steps: quieter line than the CI default (2px anthracite), same as all other lines on the page.
+   If this proves right, adopt it in the CI package (isentrix.css) and remove this rule. */
+.ix-steps > li { border-top: 1px solid var(--ix-line); }
+.ix-steps .ix-card__title { font-size: 19px; }
+/* Eight development steps: 4 + 4 on wide screens, 2 per row in between, 1 on phones */
+.dev-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .dev-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .dev-steps { grid-template-columns: 1fr; } }
+
+/* Who we are ----------------------------------------------------------------- */
+/* Heading left, text right on wide screens. Team photo to follow (January 2027), then e.g. below the text. */
+.about__inner { display: grid; gap: var(--ix-space-5) var(--ix-space-8); }
+.about__head { display: flex; flex-direction: column; gap: var(--ix-space-4); }
+.about__text { display: flex; flex-direction: column; gap: var(--ix-space-4); }
+.about__text h3 { margin-top: var(--ix-space-4); }
+@media (min-width: 900px) { .about__inner { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+
+/* General industry (dark) -------------------------------------------------- */
+.industry__inner { display: flex; flex-wrap: wrap; gap: var(--ix-space-7); align-items: center; }
+.industry__text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.industry__text .ix-btn { align-self: flex-start; }
+.industry__tools { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.industry__tools-label { margin-top: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ix-gray-300); }
+.disciplines { flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--ix-space-3); }
+.disciplines .ix-card { padding: 24px; }
+.disciplines .ix-card__title { font-size: 19px; }
+
+/* Location band ------------------------------------------------------------ */
+.location { position: relative; height: 480px; overflow: hidden; background: var(--ix-anthracite-900); }
+.location img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.location__inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: 36px; pointer-events: none; }
+.location__inner > * { pointer-events: auto; }
+@media (max-width: 600px) { .location { height: 320px; } }
+
+/* Marker on the photo. --x/--y are pixel coordinates in the image file (3000 x 1065).
+   The formula mirrors object-fit: cover with object-position 50% 40%, so the marker stays on the
+   same spot at every width. Keep 3000, 1065 and 0.4 in sync with the image and the rule above. */
+.location { container-type: size; }
+.location__pin {
+  --s: max(100cqw / 3000, 100cqh / 1065);
+  position: absolute;
+  left: calc(50cqw + (var(--x) - 1500) * var(--s));
+  top: calc(0.4 * (100cqh - 1065 * var(--s)) + var(--y) * var(--s));
+  transform: translate(-8px, -50%);
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--ix-fs-small); font-weight: 500; color: var(--ix-anthracite-900); text-decoration: none;
+}
+.location__pin::before {
+  content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--ix-copper-500); border: 2px solid var(--ix-white);
+}
+/* Light pill like .ix-label-on-image: no dark boxes with white type on images */
+.location__pin span {
+  padding: 4px 12px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ix-white) 92%, transparent);
+}
+.location__pin:hover { color: var(--ix-anthracite-900); }
+.location__pin:hover span { text-decoration: underline; }
+
+/* Contact ------------------------------------------------------------------ */
+.contact__inner { display: flex; flex-wrap: wrap; gap: var(--ix-space-7); align-items: flex-end; justify-content: space-between; }
+.contact__text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--ix-space-4); }
+.contact__text h2 { font-size: clamp(34px, 3vw + 14px, 48px); }
+.contact__details { flex: 0 1 360px; min-width: 0; display: flex; flex-direction: column; gap: var(--ix-space-3); font-size: 17px; line-height: 1.5; }
+.contact__details .ix-btn { min-height: 52px; padding: 16px 24px; }
+.contact__details .muted { color: var(--ix-text-muted); }
+
+/* Footer --------------------------------------------------------------------- */
+/* Logo with slogan (brand: "with slogan · website footer"), min. 200 px wide */
+.ix-footer .ix-wordmark img { width: 300px; height: auto; }
+
+/* Legal pages ------------------------------------------------------------------ */
+.legal { padding: var(--ix-space-8) 0 var(--ix-space-9); }
+.legal .ix-container { max-width: 800px; display: flex; flex-direction: column; gap: var(--ix-space-4); }
+.legal h2 { font-size: 24px; margin-top: var(--ix-space-5); }
+
+/* Coming soon (until launch) --------------------------------------------------------
+   Countdown as a line of three key figures (days, hours, minutes), also on small screens. */
+.ix-header--soon .ix-header__inner { min-height: 104px; }
+.ix-header--soon .ix-wordmark img { height: 40px; }
+@media (min-width: 601px) {
+  .ix-header--soon .ix-header__inner { min-height: 132px; }
+  .ix-header--soon .ix-wordmark img { height: 60px; }
+}
+.countdown { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
+.countdown[hidden] { display: none; }
+.countdown .ix-stat__value { color: var(--ix-copper-500); font-size: clamp(44px, 3vw + 30px, 60px); letter-spacing: -0.02em; line-height: 1; }
+.countdown .ix-stat + .ix-stat { border-top: 0; }
+/* Figures and labels centred in their column */
+.countdown .ix-stat, .countdown .ix-stat:not(:first-child) { align-items: center; text-align: center; padding-inline: 8px; }
+/* Scroll pair without a frame, larger and cropped at the right edge (as on the business card and the LinkedIn banner) */
+.hero.soon { overflow: hidden; }
+.soon__graphic { margin: 0; aspect-ratio: 1; width: 100%; }
+.soon__graphic img { display: block; width: 100%; height: 100%; }
+@media (min-width: 1000px) {
+  .hero.soon .hero__inner { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); }
+  .soon__graphic { width: 150%; margin-block: -40px; }
+}
+/* Medium widths: more room for the headline (otherwise "Positive" stands alone), graphic cropped further */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .hero.soon .hero__inner { grid-template-columns: minmax(0, 2.2fr) minmax(220px, 1fr); }
+  .soon__graphic { width: 175%; }
+}
+/* Phones and tablets: complete and centred (decision 16.12.2026); cropped at the right edge only on wide screens */
+@media (max-width: 999px) {
+  .soon__graphic { width: min(80vw, 440px); justify-self: center; margin-block: -8px -16px; }
+}
+/* Contact text: one sentence per line on phones */
+@media (max-width: 600px) { .contact__line { display: block; } }
+
+/* Home page: folded steps and cards on small screens (js/fold.js). The title becomes a button with + / –. */
+.fold__toggle { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; margin: -8px 0; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fold__toggle::after { content: "+"; flex: none; font-size: 22px; font-weight: 500; line-height: 1; color: var(--ix-copper-500); }
+.fold__toggle[aria-expanded="true"]::after { content: "\2013"; }
+/* Hint above the fluid tiles, shown by js/fluids.js */
+.fluids__hint { margin: 0 0 calc(var(--ix-space-3) - var(--ix-space-7)); color: var(--ix-text-muted); }
+
+/* Small screens ---------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .ix-stat:not(:first-child) { padding-left: 0; }
+  .ix-stat + .ix-stat { border-top: 1px solid var(--ix-line); }
+
+  /* Header: logo, section menu and contact button. The section links move into the menu. */
+  .ix-header { position: relative; }
+  /* Home page: the header stays at the top, so menu and contact are always one tap away */
+  .ix-header--sticky { position: sticky; top: 0; z-index: 20; }
+  html:has(.ix-header--sticky) { scroll-padding-top: 88px; }
+  .ix-header__inner { gap: 12px 16px; }
+  .ix-nav { gap: 8px; }
+  .ix-nav > a:not(.ix-btn) { display: none; }
+  .menu { display: block; }
+  .menu > summary { list-style: none; cursor: pointer; padding: 12px 14px; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu[open] > summary { border-color: var(--ix-anthracite-900); }
+  .menu__list {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
+    margin: 0; padding: 0 20px 8px; list-style: none;
+    background: var(--ix-surface); border-bottom: 1px solid var(--ix-line);
+  }
+  .menu__list li + li { border-top: 1px solid var(--ix-line); }
+  .menu__list a { display: block; padding: 14px 0; font-size: 17px; font-weight: 500; color: var(--ix-text); text-decoration: none; }
+  /* Language switch moves into the section menu as its last entry (home page only) */
+  .ix-nav:has(.menu) ~ .lang { display: none; }
+
+  /* Hero: less padding, key figures as compact rows (number left, label right) */
+  .hero { padding: var(--ix-space-6) 0 var(--ix-space-7); }
+  .hero__inner { gap: var(--ix-space-6); }
+  .hero__text { gap: 20px; }
+  .hero__stats .ix-stat { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 16px 0; }
+  .hero__stats .ix-stat__value { font-size: 30px; }
+  .hero__stats .ix-stat__label { font-size: 15px; }
+
+  /* Scroll key data: value and label on one line */
+  .scroll-data .ix-stat { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 14px 0; }
+
+  /* Steps: number next to the title, text below the title (saves one line per step) */
+  .ix-steps { gap: 0; }
+  .ix-steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-items: baseline; padding: 16px 0; }
+  .ix-steps > li > p { grid-column: 2; }
+  .studio__steps > li:first-child { padding-top: 0; }
+
+  /* Fluids as compact chips, so the markets stay close to the selection */
+  .fluids { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fluid { flex-direction: row; align-items: baseline; gap: 6px; min-height: 44px; padding: 10px 14px; border-radius: 999px; }
+  .fluid[aria-pressed="true"] { padding: 9px 13px; }
+  .fluid__formula { font-size: 17px; }
+  .fluid__name { font-size: 14px; }
+  .fluid__code, .fluid[data-fluid="air"] .fluid__name { display: none; }
+  .market { min-height: 0; }
+}
+/* Very narrow phones (360 px): logo, menu and contact button still fit on one line */
+@media (max-width: 380px) {
+  .ix-header__inner { gap: 12px; }
+  .menu > summary { padding: 12px 10px; }
+  .ix-nav > .ix-btn--small { padding: 12px 12px; }
+}
+
+/* Motion (subtle) ----------------------------------------------------------------
+   Sections fade in once when scrolled into view (js/motion.js adds .reveal only below the fold).
+   Cards respond to the pointer with a slightly darker border; copper stays reserved for selection.
+   isentrix.css switches all transitions off when "reduce motion" is set. */
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (hover: hover) {
+  .ix-card, .market { transition: border-color 150ms ease, opacity 160ms ease; }
+  .ix-card:not(.ix-card--accent):hover, .market:not(.is-strong):hover { border-color: var(--ix-gray-400); }
+  .ix-section--dark .ix-card:not(.ix-card--accent):hover { border-color: var(--ix-anthracite-600); }
+
+  .ix-nav > a:not(.ix-btn) {
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 200ms ease, color 150ms ease;
+  }
+  .ix-nav > a:not(.ix-btn):hover { background-size: 100% 1px; }
+}
+
+/* Print / "Save as PDF": show sections that have not been revealed yet, keep the dark section dark */
+@media print {
+  .reveal { opacity: 1; transform: none; }
+  .ix-section--dark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+@media (max-width: 600px) {
+  .countdown .ix-stat, .countdown .ix-stat:not(:first-child) { padding: 18px 8px; }
+  .countdown .ix-stat__value { font-size: 44px; }
+}
